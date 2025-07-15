@@ -1,0 +1,7 @@
+/home/tmbano/Documents/axon-ordering/payment-service/src/main/java/com/example/paymentservice/PaymentServiceApplication.java
+/home/tmbano/Documents/axon-ordering/payment-service/src/main/java/com/example/paymentservice/aggregate/PaymentAggregate.java
+/home/tmbano/Documents/axon-ordering/payment-service/src/main/java/com/example/paymentservice/config/AxonConfig.java
+/home/tmbano/Documents/axon-ordering/payment-service/src/main/java/com/example/paymentservice/controller/PaymentController.java
+/home/tmbano/Documents/axon-ordering/payment-service/src/main/java/com/example/paymentservice/projection/PaymentProjection.java
+/home/tmbano/Documents/axon-ordering/payment-service/src/main/java/com/example/paymentservice/projection/PaymentView.java
+/home/tmbano/Documents/axon-ordering/payment-service/src/main/java/com/example/paymentservice/projection/PaymentViewRepository.java

@@ -1,0 +1,36 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orderdb
+    username: order_user
+    password: order_pass
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  pulsar:
+    client:
+      service-url: pulsar://localhost:6650
+    producer:
+      topic-name: axon-topic
+    consumer:
+      subscription:
+        name: my-subscription
+    defaults:
+      type-mappings:
+        - message-type: com.example.**
+          schema-info:
+            schema-type: JSON
+axon:
+  axonserver:
+    enabled: true
+    servers: axonserver:8124
+  eventhandling:
+    processors:
+      orderProcessor:
+        mode: tracking
+    event-bus: kafka

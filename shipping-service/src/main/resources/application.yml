@@ -1,0 +1,34 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: shipping-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shippingdb
+    username: shipping_user
+    password: shipping_pass
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  kafka:
+    bootstrap-servers: kafka:9092
+axon:
+  axonserver:
+    enabled: true
+    servers: axonserver:8124
+  eventhandling:
+    processors:
+      shippingProcessor:
+        mode: tracking
+    event-bus: kafka
+  kafka:
+    client-id: shipping-service
+    default-topic: axon-events
+    bootstrap-servers: kafka:9092
+    consumer:
+      group-id: axon-events-group
+    #      event-processor-mode: SUBSCRIBING
+    producer:
+      retries: 3

@@ -1,0 +1,9 @@
+com/example/orderservice/OrderServiceApplication.class
+com/example/orderservice/projection/OrderProjection.class
+com/example/orderservice/projection/OrderViewRepository.class
+com/example/orderservice/projection/OrderView.class
+com/example/orderservice/saga/OrderSaga.class
+com/example/orderservice/controller/OrderController.class
+com/example/orderservice/config/AxonConfig.class
+com/example/orderservice/aggregate/OrderAggregate.class
+com/example/orderservice/controller/OrderController$PlaceOrderRequest.class

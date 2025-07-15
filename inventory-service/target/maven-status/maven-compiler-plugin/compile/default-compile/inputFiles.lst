@@ -1,0 +1,9 @@
+/home/tmbano/Documents/axon-ordering/inventory-service/src/main/java/com/example/inventoryservice/InventoryServiceApplication.java
+/home/tmbano/Documents/axon-ordering/inventory-service/src/main/java/com/example/inventoryservice/aggregate/InventoryAggregate.java
+/home/tmbano/Documents/axon-ordering/inventory-service/src/main/java/com/example/inventoryservice/command/AddInventoryCommand.java
+/home/tmbano/Documents/axon-ordering/inventory-service/src/main/java/com/example/inventoryservice/config/AxonConfig.java
+/home/tmbano/Documents/axon-ordering/inventory-service/src/main/java/com/example/inventoryservice/controller/InventoryController.java
+/home/tmbano/Documents/axon-ordering/inventory-service/src/main/java/com/example/inventoryservice/event/InventoryAddedEvent.java
+/home/tmbano/Documents/axon-ordering/inventory-service/src/main/java/com/example/inventoryservice/projection/InventoryProjection.java
+/home/tmbano/Documents/axon-ordering/inventory-service/src/main/java/com/example/inventoryservice/projection/InventoryView.java
+/home/tmbano/Documents/axon-ordering/inventory-service/src/main/java/com/example/inventoryservice/projection/InventoryViewRepository.java

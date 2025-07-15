@@ -1,0 +1,3 @@
+com/example/notificationservice/handler/NotificationEventHandler.class
+com/example/notificationservice/config/AxonConfig.class
+com/example/notificationservice/NotificationServiceApplication.class

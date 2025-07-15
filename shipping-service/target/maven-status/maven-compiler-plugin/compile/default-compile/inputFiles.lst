@@ -1,0 +1,7 @@
+/home/tmbano/Documents/axon-ordering/shipping-service/src/main/java/com/example/shippingservice/ShippingServiceApplication.java
+/home/tmbano/Documents/axon-ordering/shipping-service/src/main/java/com/example/shippingservice/aggregate/ShippingAggregate.java
+/home/tmbano/Documents/axon-ordering/shipping-service/src/main/java/com/example/shippingservice/config/AxonConfig.java
+/home/tmbano/Documents/axon-ordering/shipping-service/src/main/java/com/example/shippingservice/controller/ShippingController.java
+/home/tmbano/Documents/axon-ordering/shipping-service/src/main/java/com/example/shippingservice/projection/ShippingProjection.java
+/home/tmbano/Documents/axon-ordering/shipping-service/src/main/java/com/example/shippingservice/projection/ShippingView.java
+/home/tmbano/Documents/axon-ordering/shipping-service/src/main/java/com/example/shippingservice/projection/ShippingViewRepository.java

@@ -1,0 +1,8 @@
+com/example/shippingservice/projection/ShippingView.class
+com/example/shippingservice/config/AxonConfig.class
+com/example/shippingservice/controller/ShippingController.class
+com/example/shippingservice/projection/ShippingViewRepository.class
+com/example/shippingservice/controller/ShippingController$ShipOrderRequest.class
+com/example/shippingservice/ShippingServiceApplication.class
+com/example/shippingservice/aggregate/ShippingAggregate.class
+com/example/shippingservice/projection/ShippingProjection.class

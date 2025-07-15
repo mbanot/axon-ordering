@@ -1,0 +1,8 @@
+/home/tmbano/Documents/axon-ordering/order-service/src/main/java/com/example/orderservice/OrderServiceApplication.java
+/home/tmbano/Documents/axon-ordering/order-service/src/main/java/com/example/orderservice/aggregate/OrderAggregate.java
+/home/tmbano/Documents/axon-ordering/order-service/src/main/java/com/example/orderservice/config/AxonConfig.java
+/home/tmbano/Documents/axon-ordering/order-service/src/main/java/com/example/orderservice/controller/OrderController.java
+/home/tmbano/Documents/axon-ordering/order-service/src/main/java/com/example/orderservice/projection/OrderProjection.java
+/home/tmbano/Documents/axon-ordering/order-service/src/main/java/com/example/orderservice/projection/OrderView.java
+/home/tmbano/Documents/axon-ordering/order-service/src/main/java/com/example/orderservice/projection/OrderViewRepository.java
+/home/tmbano/Documents/axon-ordering/order-service/src/main/java/com/example/orderservice/saga/OrderSaga.java

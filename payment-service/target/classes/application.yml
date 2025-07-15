@@ -1,0 +1,36 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/paymentdb
+    username: payment_user
+    password: payment_pass
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  kafka:
+    bootstrap-servers: kafka:9092
+    consumer:
+      group-id: axon-events-group
+axon:
+  axonserver:
+    enabled: true
+    servers: axonserver:8124
+  eventhandling:
+    processors:
+      paymentProcessor:
+        mode: tracking
+    event-bus: kafka
+  kafka:
+    client-id: payment-service
+    default-topic: axon-events
+    bootstrap-servers: kafka:9092
+    consumer:
+      group-id: axon-events-group
+    #      event-processor-mode: SUBSCRIBING
+    producer:
+      retries: 3

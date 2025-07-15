@@ -1,0 +1,10 @@
+com/example/inventoryservice/controller/InventoryController$AddInventoryRequest.class
+com/example/inventoryservice/controller/InventoryController.class
+com/example/inventoryservice/event/InventoryAddedEvent.class
+com/example/inventoryservice/projection/InventoryViewRepository.class
+com/example/inventoryservice/config/AxonConfig.class
+com/example/inventoryservice/command/AddInventoryCommand.class
+com/example/inventoryservice/projection/InventoryProjection.class
+com/example/inventoryservice/InventoryServiceApplication.class
+com/example/inventoryservice/aggregate/InventoryAggregate.class
+com/example/inventoryservice/projection/InventoryView.class
