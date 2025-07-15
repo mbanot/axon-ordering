@@ -12,19 +12,8 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: false
-  pulsar:
-    client:
-      service-url: pulsar://localhost:6650
-    producer:
-      topic-name: axon-topic
-    consumer:
-      subscription:
-        name: my-subscription
-    defaults:
-      type-mappings:
-        - message-type: com.example.**
-          schema-info:
-            schema-type: JSON
+  kafka:
+    bootstrap-servers: kafka:9092
 axon:
   axonserver:
     enabled: true
@@ -34,3 +23,12 @@ axon:
       orderProcessor:
         mode: tracking
     event-bus: kafka
+  kafka:
+    client-id: order-service
+    default-topic: axon-events
+    bootstrap-servers: kafka:9092
+    consumer:
+      group-id: axon-events-group
+#      event-processor-mode: SUBSCRIBING
+    producer:
+      retries: 3
