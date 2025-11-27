@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.33.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1753368231764-1" author="tmbano">
+        <createSequence incrementBy="50" sequenceName="association_value_entry_seq" startValue="1"/>
+    </changeSet>
+    <changeSet id="1753368231764-2" author="tmbano">
+        <createTable tableName="association_value_entry">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="association_value_entry_pkey"/>
+            </column>
+            <column name="association_key" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="association_value" type="VARCHAR(255)"/>
+            <column name="saga_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="saga_type" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1753368231764-3" author="tmbano">
+        <createTable tableName="dead_letter_entry">
+            <column name="dead_letter_id" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="dead_letter_entry_pkey"/>
+            </column>
+            <column name="cause_message" type="VARCHAR(1023)"/>
+            <column name="cause_type" type="VARCHAR(255)"/>
+            <column name="diagnostics" type="OID"/>
+            <column name="enqueued_at" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_touched" type="timestamp"/>
+            <column name="aggregate_identifier" type="VARCHAR(255)"/>
+            <column name="event_identifier" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="message_type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="meta_data" type="OID"/>
+            <column name="payload" type="OID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="payload_revision" type="VARCHAR(255)"/>
+            <column name="payload_type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="sequence_number" type="BIGINT"/>
+            <column name="time_stamp" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="token" type="OID"/>
+            <column name="token_type" type="VARCHAR(255)"/>
+            <column name="type" type="VARCHAR(255)"/>
+            <column name="processing_group" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="processing_started" type="timestamp"/>
+            <column name="sequence_identifier" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="sequence_index" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1753368231764-4" author="tmbano">
+        <createTable tableName="inventory_view">
+            <column name="sku" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="inventory_view_pkey"/>
+            </column>
+            <column name="price" type="DOUBLE precision">
+                <constraints nullable="false"/>
+            </column>
+            <column name="quantity" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="reserved" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1753368231764-5" author="tmbano">
+        <createTable tableName="saga_entry">
+            <column name="saga_id" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="saga_entry_pkey"/>
+            </column>
+            <column name="revision" type="VARCHAR(255)"/>
+            <column name="saga_type" type="VARCHAR(255)"/>
+            <column name="serialized_saga" type="OID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1753368231764-6" author="tmbano">
+        <createTable tableName="token_entry">
+            <column name="processor_name" type="VARCHAR(255)">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="token_entry_pkey"/>
+            </column>
+            <column name="segment" type="INT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="token_entry_pkey"/>
+            </column>
+            <column name="owner" type="VARCHAR(255)"/>
+            <column name="timestamp" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="token" type="OID"/>
+            <column name="token_type" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1753368231764-7" author="tmbano">
+        <addUniqueConstraint columnNames="processing_group, sequence_identifier, sequence_index"
+                             constraintName="ukhlr8io86j74qy298xf720n16v" tableName="dead_letter_entry"/>
+    </changeSet>
+    <changeSet id="1753368231764-8" author="tmbano">
+        <createIndex indexName="idxe67wcx5fiq9hl4y4qkhlcj9cg" tableName="dead_letter_entry">
+            <column name="processing_group"/>
+        </createIndex>
+    </changeSet>
+    <changeSet id="1753368231764-9" author="tmbano">
+        <createIndex indexName="idxgv5k1v2mh6frxuy5c0hgbau94" tableName="association_value_entry">
+            <column name="saga_id"/>
+            <column name="saga_type"/>
+        </createIndex>
+    </changeSet>
+    <changeSet id="1753368231764-10" author="tmbano">
+        <createIndex indexName="idxk45eqnxkgd8hpdn6xixn8sgft" tableName="association_value_entry">
+            <column name="saga_type"/>
+            <column name="association_key"/>
+            <column name="association_value"/>
+        </createIndex>
+    </changeSet>
+    <changeSet id="1753368231764-11" author="tmbano">
+        <createIndex indexName="idxrwucpgs6sn93ldgoeh2q9k6bn" tableName="dead_letter_entry">
+            <column name="processing_group"/>
+            <column name="sequence_identifier"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
